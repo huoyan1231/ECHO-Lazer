@@ -45,7 +45,6 @@ export function homePage(ctx, state, actions) {
     const tracks = filterTracks(state.index, state.query);
     const start = (state.page - 1) * state.pageSize;
     const visible = tracks.slice(start, start + state.pageSize);
-    const hasMore = start + state.pageSize < tracks.length;
 
     const header = {
         type: 'row',
@@ -78,7 +77,7 @@ export function homePage(ctx, state, actions) {
             header,
             searchRow,
             text(state.index
-                ? `第 ${state.page} 页${hasMore ? ' · 下方还有更多曲目' : ''}`
+                ? `第 ${state.page} 页`
                 : '尚未建立索引，请打开右侧设置扫描曲库。', 'muted', 12),
         ],
     };
