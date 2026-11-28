@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '要发布的 tag（例如 v0.1.2）'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Resolve release tag and changelog
+        id: meta
+        shell: bash
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          PREV=$(git tag --sort=-v:refname --merged HEAD | grep -vxF "$TAG" | head -n 1 || true)
+          if [ -n "$PREV" ]; then
+            NOTES="Full Changelog: ${PREV}...${TAG}"
+          else
+            NOTES="Full Changelog: ${TAG}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "notes=$NOTES" >> "$GITHUB_OUTPUT"
+
+      - name: Package plugin
+        shell: bash
+        run: |
+          ASSET="echo-lazer-library-${{ steps.meta.outputs.tag }}.zip"
+          cd echo-lazer-library
+          zip -r "../$ASSET" . \
+            -x '*.DS_Store' \
+            -x '*.git*'
+          cd ..
+          echo "ASSET=$ASSET" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.tag }}
+          body: ${{ steps.meta.outputs.notes }}
+          generate_release_notes: false
+          files: ${{ env.ASSET }}
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: false
