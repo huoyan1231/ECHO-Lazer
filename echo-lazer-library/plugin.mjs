@@ -5,7 +5,7 @@ import { displayTitle, filterTracks, homePage, trackRef } from './ui.mjs';
 const state = {
     query: '',
     page: 1,
-    pageSize: 12,
+    pageSize: 48,
     message: '',
     index: null,
     root: '',
@@ -140,7 +140,8 @@ export async function activate(ctx) {
 
     actions.page = ctx.pages.registerAction('lazer.page', async ({ data }) => {
         const delta = Number(data?.delta ?? 0);
-        state.page = Math.max(1, state.page + delta);
+        const totalPages = Math.max(1, Math.ceil(filterTracks(state.index, state.query).length / state.pageSize));
+        state.page = Math.min(totalPages, Math.max(1, state.page + delta));
         return homePage(ctx, state, actions);
     });
 
