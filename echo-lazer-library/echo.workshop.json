@@ -1,0 +1,18 @@
+{
+  "$schema": "../echo-gpui-workshop-sdk-v1.32.0/schemas/manifest.schema.json",
+  "type": "echo-workshop-item",
+  "schemaVersion": 1,
+  "id": "community.huoyan1231.osu-lazer-library",
+  "title": "osu!lazer Library",
+  "version": "0.1.0",
+  "description": "Read osu!lazer's local beatmap library and play its audio in ECHO.",
+  "content": { "kind": "plugin-package" },
+  "gpui": {
+    "protocol": 1,
+    "entry": "plugin.mjs",
+    "requires": {
+      "features": ["pages.layout"],
+      "commands": ["queue.submit"]
+    }
+  }
+}

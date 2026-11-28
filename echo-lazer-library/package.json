@@ -1,0 +1,13 @@
+{
+  "name": "echo-lazer-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ECHO GPUI workshop plugin that exposes osu!lazer's local beatmap audio as a searchable source.",
+  "dependencies": {
+    "realm": "^12.0.0"
+  },
+  "allowScripts": {
+    "realm@12.15.0": true
+  }
+}
