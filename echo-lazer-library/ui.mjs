@@ -2,7 +2,7 @@ export function filterTracks(index, query) {
     const tracks = index?.tracks ?? [];
     const term = (query || '').trim().toLowerCase();
     if (!term) return tracks;
-    return tracks.filter((track) => [track.title, track.artist, track.creator]
+    return tracks.filter((track) => [track.title, track.artist]
         .some((value) => String(value || '').toLowerCase().includes(term)));
 }
 
@@ -113,7 +113,7 @@ export function homePage(ctx, state, actions) {
     return {
         title: 'osu!lazer',
         fields: [
-            { id: 'query', label: '搜索曲名 / 艺人 / 谱师', value: state.query || '' },
+            { id: 'query', label: '搜索曲名 / 艺人', value: state.query || '' },
             { id: 'root', label: 'lazer 数据目录', value: state.root || '' },
         ],
         layout: {
