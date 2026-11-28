@@ -51,6 +51,14 @@ export async function activate(ctx) {
             const size = Math.max(1, Math.min(24, pageSize || 12));
             const start = (Math.max(1, page) - 1) * size;
 
+            if (collectionId === '__all__') {
+                return {
+                    collections: [],
+                    tracks: tracks.slice(start, start + size).map(catalogTrack),
+                    hasMore: start + size < tracks.length,
+                };
+            }
+
             if (!collectionId) {
                 const artists = [...new Set(tracks.map((track) => track.artist).filter(Boolean))].sort();
                 return {
@@ -92,6 +100,12 @@ export async function activate(ctx) {
     actions.toggleSettings = ctx.pages.registerAction('lazer.toggle-settings', async () => {
         state.showSettings = !state.showSettings;
         return homePage(ctx, state, actions);
+    });
+
+    actions.playAll = ctx.pages.registerAction('lazer.play-all', async () => {
+        if (!state.index?.tracks.length) throw new Error('请先扫描 osu!lazer 曲库。');
+        await ctx.sources.playCollection(source.provider, '__all__');
+        return null;
     });
 
     actions.root = ctx.pages.registerAction('lazer.root', async ({ fields }) => {

@@ -51,11 +51,18 @@ export function homePage(ctx, state, actions) {
         style: { gap: 8, justify: 'spaceBetween', align: 'center', borderBottom: true, paddingY: 6 },
         children: [
             text(`已索引 ${state.index?.tracks.length ?? 0} 首`, 'heading', 18),
-            button('设置', actions.toggleSettings, {
-                icon: 'settings',
-                iconOnly: true,
-                selected: state.showSettings,
-            }),
+            {
+                type: 'row',
+                style: { gap: 6 },
+                children: [
+                    button('播放全部', actions.playAll, { appearance: 'primary', icon: 'play' }),
+                    button('设置', actions.toggleSettings, {
+                        icon: 'settings',
+                        iconOnly: true,
+                        selected: state.showSettings,
+                    }),
+                ],
+            },
         ],
     };
 
